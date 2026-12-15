@@ -1,13 +1,11 @@
 import { HeroPanel } from "@/components/home/hero-panel"
-import { CarouselPanel } from "@/components/home/carousel-panel"
-import { AboutPanel } from "@/components/home/about-panel"
+import { ServiceBlocks } from "@/components/home/service-blocks"
 
 export default function HomePage() {
   return (
     <div className="flex flex-col">
       <HeroPanel />
-      <CarouselPanel />
-      <AboutPanel />
+      <ServiceBlocks />
     </div>
   )
 }

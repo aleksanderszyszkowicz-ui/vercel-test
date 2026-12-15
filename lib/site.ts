@@ -5,9 +5,9 @@ export const navItems = [
     label: "Oferta",
     href: "/oferta",
     subItems: [
-      { label: "Wynajem sprzętu", href: "/oferta#wynajem-sprzetu" },
-      { label: "Budowa infrastruktury kolejowej", href: "/oferta#budowa-infrastruktury" },
-      { label: "Projektowanie", href: "/oferta#projektowanie" },
+      { label: "Wynajem sprzętu", href: "/oferta/wynajem-sprzetu" },
+      { label: "Wykonawstwo", href: "/oferta/wykonawstwo" },
+      { label: "Projektowanie", href: "/oferta/projektowanie" },
     ],
   },
   { label: "Realizacje", href: "/realizacje" },
@@ -30,3 +30,15 @@ export const company = {
   legalName: "M-RAIL INFRASTRUCTURE Sp. z o.o.",
   court: "Sąd Rejonowy dla Wrocławia-Fabrycznej we Wrocławiu, VI Wydział Gospodarczy Krajowego Rejestru Sądowego",
 }
+
+/** Zdjęcia do karuzel. Dodaj tu kolejne pliki z public/images, gdy będą nowe zdjęcia. */
+export const rentalPhotos = [
+  { src: "/images/slide-1-web.jpg", alt: "Koparka dwudrogowa podczas prac torowych" },
+  { src: "/images/slide-3-web.jpg", alt: "Sprzęt M-Rail na torach podczas nocnych prac" },
+]
+
+export const worksPhotos = [
+  { src: "/images/slide-2-web.jpg", alt: "Nocne prace torowe na stacji" },
+  { src: "/images/slide-3-web.jpg", alt: "Prace przy wymianie nawierzchni kolejowej" },
+  { src: "/images/slide-1-web.jpg", alt: "Roboty torowe na szlaku" },
+]
