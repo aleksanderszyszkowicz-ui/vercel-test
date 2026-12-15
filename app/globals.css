@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * M-Rail Infrastructure — wariant A "Jasny minimalizm"
+ * Biel #FFFFFF · ciepła szarość #F4F4F2 · szyna #8C8C8C · grafit #111111 · czerwień #D7141A
+ * Zasada 60/30/10: biel dominuje, czerń/szarość wspiera, czerwień tylko jako akcent.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #d7141a;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f2;
+  --secondary-foreground: #111111;
+  --muted: #f4f4f2;
+  --muted-foreground: #5a5a5a;
+  --accent: #d7141a;
+  --accent-foreground: #ffffff;
+  --destructive: #d7141a;
+  --destructive-foreground: #ffffff;
+  --border: #e6e6e3;
+  --input: #e6e6e3;
+  --ring: #d7141a;
+  --rail: #8c8c8c;
+  --ink: #111111;
+  --chart-1: #d7141a;
+  --chart-2: #111111;
+  --chart-3: #8c8c8c;
+  --chart-4: #5a5a5a;
+  --chart-5: #c4c4c0;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #d7141a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f2;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #e6e6e3;
+  --sidebar-ring: #d7141a;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-display: var(--font-archivo), 'Archivo', var(--font-inter), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rail: var(--rail);
+  --color-ink: var(--ink);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Krótka czerwona kreska nad nagłówkami sekcji */
+@utility accent-bar {
+  display: block;
+  width: 2rem;
+  height: 3px;
+  background: var(--primary);
+}
+
+/* Etykieta nad nagłówkiem */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Subtelny motyw podkładów kolejowych - używany oszczędnie */
+@utility sleepers {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--border) 0 28px,
+    transparent 28px 44px
+  );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+}
