@@ -17,7 +17,7 @@ export function ServiceBlocks() {
               Wynajem sprzętu budowlanego i kolejowego
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">
-              Udostępniamy własny sprzęt do prac torowych i ziemnych. Zapytaj o dostępność maszyn w Twoim terminie.
+              Udostępniamy własny sprzęt do prac torowych. Zapytaj o dostępność maszyn w Twoim terminie.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
