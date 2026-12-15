@@ -4,7 +4,7 @@ import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 
-export const metadata: Metadata = { title: "Oferta" }
+export const metadata: Metadata = { alternates: { canonical: "/oferta" }, title: "Oferta" }
 
 const offers = [
   {

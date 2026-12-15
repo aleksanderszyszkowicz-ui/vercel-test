@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header"
 import { PhotoCarousel } from "@/components/photo-carousel"
 import { wykonawstwoPhotos } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/oferta/wykonawstwo" },
   title: "Wykonawstwo infrastruktury kolejowej",
   description:
     "Kompleksowa realizacja inwestycji kolejowych: branża torowa, peronowa, prace rozbiórkowe i ziemne.",
