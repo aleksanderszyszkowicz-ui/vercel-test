@@ -19,7 +19,7 @@ const values = [
   {
     icon: HardHat,
     title: "Własny zespół",
-    text: "Wykwalifikowane brygady, operatorzy maszyn oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.",
+    text: "Wykwalifikowane brygady, operatorzy maszyn, sygnaliści oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.",
   },
   {
     icon: Gauge,
@@ -47,7 +47,7 @@ const fleet = [
   {
     icon: TrainTrack,
     title: "Sprzęt kolejowy",
-    items: ["Zakrętarki kolejowe", "Piły do szyn", "Naprężacze szyn"],
+    items: ["Wózki kolejowe", "Zakrętarki kolejowe", "Piły do szyn", "Naprężacze szyn"],
   },
 ]
 
@@ -59,8 +59,7 @@ export default function OFirmiePage() {
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="accent-bar" />
-            <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">
               Rodzinna firma z kolejowym doświadczeniem
             </h2>
             <div className="mt-6 flex flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
@@ -70,13 +69,13 @@ export default function OFirmiePage() {
                 i wiemy, że na budowie liczy się każdy dzień.
               </p>
               <p>
-                Nasz zespół tworzą wykwalifikowane brygady, doświadczeni operatorzy maszyn oraz inżynierowie
-                z uprawnieniami wykonawczymi i projektowymi.
+                Nasz zespół tworzą wykwalifikowane brygady, doświadczeni operatorzy maszyn, przeszkolony personel
+                z uprawnieniami m.in. sygnalistów oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.
               </p>
               <p>
                 Dysponujemy <strong className="font-semibold text-ink">rozbudowanym, własnym parkiem maszynowym</strong>:
                 koparkami dwudrogowymi, kołowymi i minikoparkami, flotą samochodów z ciągnikiem siodłowym
-                i naczepą niskopodwoziową oraz specjalistycznym sprzętem kolejowym. Dzięki temu roboty w każdym
+                i naczepą niskopodwoziową, wózkami kolejowymi oraz specjalistycznym sprzętem kolejowym. Dzięki temu roboty w każdym
                 zakresie możemy wykonać samodzielnie.
               </p>
               <p>
@@ -102,8 +101,7 @@ export default function OFirmiePage() {
 
       <section className="border-t border-border bg-white py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <span className="accent-bar" />
-          <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">Własny park maszynowy</h2>
+          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Własny park maszynowy</h2>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
             Sprzęt mamy na własność, dzięki czemu roboty w każdym zakresie możemy wykonać samodzielnie.
           </p>
@@ -117,7 +115,7 @@ export default function OFirmiePage() {
                 <ul className="mt-3 flex flex-col gap-1.5 text-sm text-muted-foreground">
                   {items.map((it) => (
                     <li key={it} className="flex gap-2">
-                      <span className="mt-2 h-1 w-3 shrink-0 bg-primary" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rail" />
                       {it}
                     </li>
                   ))}

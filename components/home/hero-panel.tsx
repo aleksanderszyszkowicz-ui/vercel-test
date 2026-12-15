@@ -8,7 +8,6 @@ export function HeroPanel() {
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-14 pt-10 md:pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:pb-20">
         <div>
           <p className="eyebrow flex items-center gap-3 !text-primary">
-            <span className="h-[3px] w-8 bg-primary" />
             Kolej na nas!
           </p>
           <h1 className="mt-6 font-display text-[2rem] font-extrabold uppercase leading-[0.95] tracking-tight text-ink min-[400px]:text-[2.25rem] sm:text-6xl lg:text-5xl xl:text-[4rem]">
