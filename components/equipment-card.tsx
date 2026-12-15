@@ -1,4 +1,5 @@
-import { Check, Mail, Phone } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Check, Phone } from "lucide-react"
 import { PhotoCarousel } from "@/components/photo-carousel"
 import { company } from "@/lib/site"
 import type { EquipmentItem } from "@/lib/equipment"
@@ -51,13 +52,13 @@ export function EquipmentCard({ item }: { item: EquipmentItem }) {
 
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={`mailto:wynajem@m-rail.pl?cc=${company.email}&subject=${encodeURIComponent(`Wynajem: ${item.name}`)}`}
+            <Link
+              href="/kontakt#dzial-wynajmu"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#b81116]"
             >
-              <Mail className="h-4 w-4" />
               Zapytaj o ten sprzęt
-            </a>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
             <a
               href={company.phoneHref}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"

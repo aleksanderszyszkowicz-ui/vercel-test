@@ -28,7 +28,7 @@ export function ServiceBlocks() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/kontakt"
+                href="/kontakt#dzial-wynajmu"
                 className="inline-flex items-center justify-center rounded-md border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white"
               >
                 Zapytaj o dostępność

@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Kontakt" }
 const departments = [
   {
     icon: Truck,
+    id: "dzial-wynajmu",
     title: "Dział Wynajmu",
     emails: ["wynajem@m-rail.pl", "biuro@m-rail.pl"],
     phones: [company.phone, company.phone2],
@@ -15,18 +16,21 @@ const departments = [
   },
   {
     icon: Building2,
+    id: "biuro",
     title: "Biuro",
     emails: ["biuro@m-rail.pl"],
     phones: [company.phone, company.phone2],
   },
   {
     icon: Wrench,
+    id: "dzial-techniczny",
     title: "Dział Techniczny",
     emails: ["aleksander.szyszkowicz@m-rail.pl"],
     phones: [company.phone2],
   },
   {
     icon: User,
+    id: "dzial-kadr",
     title: "Dział Kadr",
     emails: ["kadry@m-rail.pl"],
     phones: [] as string[],
@@ -75,8 +79,8 @@ export default function KontaktPage() {
 
           {/* Działy */}
           <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-            {departments.map(({ icon: Icon, title, emails, phones, highlight }) => (
-              <div key={title} className="flex flex-col bg-white p-7">
+            {departments.map(({ id, icon: Icon, title, emails, phones, highlight }) => (
+              <div key={title} id={id} className="flex scroll-mt-28 flex-col bg-white p-7 target:ring-2 target:ring-inset target:ring-primary">
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-md ${
                     highlight ? "bg-primary text-white" : "bg-secondary text-primary"
