@@ -33,6 +33,7 @@ export const company = {
 
 /** Zdjęcia do karuzel. Dodaj tu kolejne pliki z public/images, gdy będą nowe zdjęcia. */
 export const rentalPhotos = [
+  { src: "/images/wynajem/wozek-kolejowy-1.jpg", alt: "Koparka dwudrogowa ciągnąca wózek kolejowy po torze" },
   { src: "/images/wynajem/geismar-th70-1-szeroki.jpg", alt: "Naprężacze szyn GEISMAR TH70 z agregatem hydraulicznym" },
   { src: "/images/wynajem/geismar-th70-2-szeroki.jpg", alt: "Siłowniki naprężaczy szyn GEISMAR TH70" },
   { src: "/images/wynajem/geismar-th70-3-szeroki.jpg", alt: "Spalinowe agregaty hydrauliczne do naprężaczy szyn" },
