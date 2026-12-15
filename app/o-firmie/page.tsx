@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Gauge, HardHat, MapPinned, TrainTrack, Truck, Users, Wrench } from "lucide-react"
+import { ArrowRight, HardHat, TrainTrack, Truck, Wrench } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 
 export const metadata: Metadata = {
@@ -10,28 +10,6 @@ export const metadata: Metadata = {
     "M-Rail Infrastructure — rodzinna firma z wieloletnim doświadczeniem w branży kolejowej. Wykonawstwo i wynajem sprzętu budowlanego.",
 }
 
-const values = [
-  {
-    icon: Users,
-    title: "Rodzinna firma",
-    text: "Wieloletnie doświadczenie w branży kolejowej.",
-  },
-  {
-    icon: HardHat,
-    title: "Własny zespół",
-    text: "Wykwalifikowane brygady, operatorzy maszyn, sygnaliści oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.",
-  },
-  {
-    icon: Gauge,
-    title: "Szybkość",
-    text: "Szybkie działanie to nasz priorytet — w wykonawstwie i w wynajmie sprzętu.",
-  },
-  {
-    icon: MapPinned,
-    title: "Mobilność",
-    text: "Działamy mobilnie: ludzie i sprzęt trafiają tam, gdzie są potrzebni.",
-  },
-]
 
 const fleet = [
   {
@@ -48,6 +26,16 @@ const fleet = [
     icon: TrainTrack,
     title: "Sprzęt kolejowy",
     items: ["Wózki kolejowe", "Zakrętarki kolejowe", "Piły do szyn", "Naprężacze szyn"],
+  },
+  {
+    icon: HardHat,
+    title: "Własny zespół",
+    items: [
+      "Wykwalifikowane brygady",
+      "Operatorzy maszyn",
+      "Sygnaliści",
+      "Inżynierowie z uprawnieniami wykonawczymi i projektowymi",
+    ],
   },
 ]
 
@@ -101,11 +89,11 @@ export default function OFirmiePage() {
 
       <section className="border-t border-border bg-white py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Własny park maszynowy</h2>
+          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Własny park maszynowy i zespół</h2>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-            Sprzęt mamy na własność, dzięki czemu roboty w każdym zakresie możemy wykonać samodzielnie.
+            Mamy własny sprzęt i własny zespół, dzięki czemu roboty w każdym zakresie możemy wykonać samodzielnie.
           </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {fleet.map(({ icon: Icon, title, items }) => (
               <div key={title} className="rounded-lg border border-border p-7">
                 <span className="flex h-11 w-11 items-center justify-center rounded-md bg-primary text-white">
@@ -126,21 +114,8 @@ export default function OFirmiePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary py-16 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-5 px-6 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-lg bg-white p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-md bg-ink text-white">
-                <Icon className="h-5 w-5" />
-              </span>
-              <h3 className="mt-5 font-display text-lg font-bold text-ink">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-white pb-16 md:pb-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 sm:flex-row">
           <Link
             href="/oferta/wynajem-sprzetu"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Phone } from "lucide-react"
+import { ArrowRight, Mail, Phone } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { PhotoCarousel } from "@/components/photo-carousel"
 import { EquipmentCard } from "@/components/equipment-card"
@@ -48,12 +48,16 @@ export default function WynajemSprzetuPage() {
                   {p.label}
                 </a>
               ))}
-              <a
-                href={`mailto:${company.email}?subject=${encodeURIComponent("Wynajem sprzętu")}`}
-                className="mt-1 text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
-              >
-                lub napisz: {company.email}
-              </a>
+              {["wynajem@m-rail.pl", company.email].map((email) => (
+                <a
+                  key={email}
+                  href={`mailto:${email}?subject=${encodeURIComponent("Wynajem sprzętu")}`}
+                  className="group flex items-center gap-3 rounded-md border border-white/15 px-4 py-3 font-display text-lg font-bold transition-colors hover:border-primary hover:bg-primary"
+                >
+                  <Mail className="h-5 w-5 text-primary transition-colors group-hover:text-white" />
+                  {email}
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -85,7 +89,7 @@ export default function WynajemSprzetuPage() {
             ))}
           </ol>
           <Link
-            href="/kontakt"
+            href="/kontakt#dzial-wynajmu"
             className="mt-10 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#b81116]"
           >
             Zapytaj o wynajem

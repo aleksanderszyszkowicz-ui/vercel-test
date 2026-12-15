@@ -55,8 +55,13 @@ export default function WykonawstwoPage() {
       {/* Zakres prac */}
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Zakres prac</h2>
-          <p className="mt-3 text-lg text-muted-foreground">Kompleksowa realizacja inwestycji kolejowych</p>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Zakres prac</h2>
+              <p className="mt-3 text-lg text-muted-foreground">Kompleksowa realizacja inwestycji kolejowych</p>
+            </div>
+            <PhotoCarousel photos={worksPhotos} />
+          </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {scope.map(({ icon: Icon, title, lead, items }) => (
@@ -79,23 +84,25 @@ export default function WykonawstwoPage() {
               </div>
             ))}
           </div>
+
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/realizacje"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              Zobacz nasze realizacje
+            </Link>
+            <Link
+              href="/kontakt"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+            >
+              Porozmawiajmy o inwestycji
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Nasze realizacje */}
-      <section className="border-y border-border bg-secondary py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Nasze realizacje</h2>
-          <PhotoCarousel photos={worksPhotos} className="mt-8 aspect-[16/9]" />
-          <Link
-            href="/kontakt"
-            className="mt-10 inline-flex items-center gap-2 rounded-md bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
-          >
-            Porozmawiajmy o inwestycji
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
     </div>
   )
 }

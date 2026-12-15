@@ -40,7 +40,14 @@ export const rentalPhotos = [
 ]
 
 export const worksPhotos = [
-  { src: "/images/slide-2-web.jpg", alt: "Nocne prace torowe na stacji" },
-  { src: "/images/slide-3-web.jpg", alt: "Prace przy wymianie nawierzchni kolejowej" },
-  { src: "/images/slide-1-web.jpg", alt: "Roboty torowe na szlaku" },
+  { src: "/images/realizacje/montaz-toru.jpg", alt: "Montaż nawierzchni torowej na szlaku" },
+  { src: "/images/realizacje/ciecie-szyn-noc.jpg", alt: "Nocne cięcie szyn na stacji" },
+  { src: "/images/realizacje/tor-nowa-nawierzchnia.jpg", alt: "Nowa nawierzchnia torowa na podkładach betonowych" },
+  { src: "/images/realizacje/prace-ziemne-koparka.jpg", alt: "Prace ziemne przy budowie torowiska" },
+  { src: "/images/realizacje/geodezja-budowa.jpg", alt: "Obsługa geodezyjna na budowie M-Rail" },
+]
+
+/** Zdjęcie do bloku wynajmu na stronie głównej. */
+export const homeRentalPhotos = [
+  { src: "/images/wynajem/geismar-th70-1.jpg", alt: "Naprężacze szyn GEISMAR TH70 z agregatami hydraulicznymi" },
 ]

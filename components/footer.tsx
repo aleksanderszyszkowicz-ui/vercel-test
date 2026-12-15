@@ -14,7 +14,7 @@ export function Footer() {
             <p className="mt-2 text-white/60">Wynajem sprzętu budowlanego i kolejowego oraz wykonawstwo infrastruktury kolejowej.</p>
           </div>
           <Link
-            href="/kontakt"
+            href="/kontakt#dzial-wynajmu"
             className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#b81116]"
           >
             Zapytaj o wynajem

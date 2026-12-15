@@ -20,7 +20,7 @@ const offers = [
     label: "Wykonawstwo",
     title: "Wykonawstwo infrastruktury kolejowej",
     text: "Budowa i renowacja linii kolejowych, infrastruktury stacyjnej oraz obiektów inżynierii lądowej.",
-    image: "/images/slide-2-web.jpg",
+    image: "/images/realizacje/montaz-toru.jpg",
     dark: false,
   },
 ]
