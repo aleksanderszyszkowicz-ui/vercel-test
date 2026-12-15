@@ -1,13 +1,7 @@
+import Image from "next/image"
 import Link from "next/link"
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin, ArrowRight } from "lucide-react"
-import { Logo } from "@/components/logo"
+import { Phone, Mail, MapPin, ArrowRight } from "lucide-react"
 import { navItems, company } from "@/lib/site"
-
-const socials = [
-  { label: "Facebook", href: "#", icon: Facebook },
-  { label: "Instagram", href: "#", icon: Instagram },
-  { label: "LinkedIn", href: "#", icon: Linkedin },
-]
 
 export function Footer() {
   return (
@@ -30,14 +24,23 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.2fr_1fr_1.4fr_auto]">
-        <div>
-          <Logo variant="light" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Kompleksowe wykonawstwo infrastruktury kolejowej i obiektów inżynierii lądowej.
-          </p>
-        </div>
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[auto_0.8fr_1fr_1.4fr] lg:gap-12">
+        {/* Logo */}
+        <Link
+          href="/"
+          aria-label="M-Rail Infrastructure — strona główna"
+          className="flex h-48 w-48 items-center justify-center rounded-lg bg-white p-5"
+        >
+          <Image
+            src="/images/logo-full-solid.png"
+            alt="M-Rail Infrastructure"
+            width={396}
+            height={535}
+            className="h-full w-auto"
+          />
+        </Link>
 
+        {/* Nawigacja */}
         <div>
           <h3 className="eyebrow !text-white/40">Nawigacja</h3>
           <nav className="mt-4 flex flex-col gap-2.5" aria-label="Nawigacja stopki">
@@ -49,6 +52,7 @@ export function Footer() {
           </nav>
         </div>
 
+        {/* Kontakt */}
         <div>
           <h3 className="eyebrow !text-white/40">Kontakt</h3>
           <div className="mt-4 flex flex-col gap-3 text-sm">
@@ -56,42 +60,48 @@ export function Footer() {
               <Phone className="h-4 w-4 text-primary" />
               {company.phone}
             </a>
+            <a href={company.phone2Href} className="flex items-center gap-2.5 text-white/75 hover:text-white">
+              <Phone className="h-4 w-4 text-primary" />
+              {company.phone2}
+            </a>
             <a href={`mailto:${company.email}`} className="flex items-center gap-2.5 text-white/75 hover:text-white">
               <Mail className="h-4 w-4 text-primary" />
               {company.email}
             </a>
             <span className="flex items-start gap-2.5 text-white/75">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              {company.street}, {company.city}
+              <span>
+                {company.street}
+                <br />
+                {company.city}
+              </span>
             </span>
-            <div className="mt-2 border-t border-white/10 pt-3 text-xs leading-6 text-white/45">
-              {company.name}
-              <br />
-              NIP: {company.nip} · REGON: {company.regon}
-            </div>
           </div>
         </div>
 
+        {/* Dane firmy */}
         <div>
-          <h3 className="eyebrow !text-white/40">Social media</h3>
-          <div className="mt-4 flex gap-2">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-white/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
+          <h3 className="eyebrow !text-white/40">Dane firmy</h3>
+          <div className="mt-4 text-sm leading-relaxed text-white/60">
+            <p className="font-semibold text-white/85">{company.legalName}</p>
+            <p className="mt-1">
+              z siedzibą we Wrocławiu, adres: {company.street}, {company.city}
+            </p>
+            <p className="mt-3">{company.court}</p>
+            <p className="mt-3">
+              KRS: {company.krs}
+              <br />
+              NIP: {company.nip}
+              <br />
+              REGON: {company.regon}
+            </p>
           </div>
         </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-6 text-xs text-white/40">
-          © {new Date().getFullYear()} {company.name}. Wszelkie prawa zastrzeżone.
+          © {new Date().getFullYear()} {company.legalName} Wszelkie prawa zastrzeżone.
         </div>
       </div>
     </footer>
