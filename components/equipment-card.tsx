@@ -41,13 +41,6 @@ export function EquipmentCard({ item }: { item: EquipmentItem }) {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {item.terms.map((t) => (
-              <span key={t} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-ink">
-                {t}
-              </span>
-            ))}
-          </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a

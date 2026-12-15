@@ -9,7 +9,7 @@ import { company, rentalPhotos } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Wynajem sprzętu budowlanego i kolejowego",
-  description: "Wynajem sprzętu do prac torowych i ziemnych — M-Rail Infrastructure, Wrocław.",
+  description: "Wynajem sprzętu do prac torowych — M-Rail Infrastructure, Wrocław.",
 }
 
 const steps = [
@@ -24,7 +24,7 @@ export default function WynajemSprzetuPage() {
       <PageHeader
         title="Wynajem sprzętu"
         subtitle="Oferta"
-        description="Wynajmujemy własny sprzęt budowlany i kolejowy do prac torowych i ziemnych."
+        description="Wynajmujemy własny sprzęt budowlany i kolejowy do prac torowych."
       />
 
       {/* Zdjęcia + szybki kontakt */}

@@ -9,7 +9,6 @@ export interface EquipmentItem {
   description: string[]
   specs: { label: string; value: string }[]
   features: string[]
-  terms: string[]
   photos: { src: string; alt: string }[]
 }
 
@@ -21,6 +20,7 @@ export const equipment: EquipmentItem[] = [
     description: [
       "Oferujemy wynajem hydraulicznych naprężaczy szyn kolejowych GEISMAR wraz ze spalinowym agregatem hydraulicznym.",
       "Sprzęt przeznaczony do regulacji naprężeń w torze bezstykowym, wykonywania wstawek szynowych oraz prac związanych ze spawaniem termitowym szyn.",
+      "Wynajmujemy krótko- i długoterminowo — posiadamy kilka zestawów. Cenę ustalamy indywidualnie w zależności od okresu najmu, transport do uzgodnienia.",
     ],
     specs: [
       { label: "Model", value: "GEISMAR TH70" },
@@ -33,12 +33,6 @@ export const equipment: EquipmentItem[] = [
     features: [
       "Ręczna pompa do regulacji w razie awarii agregatu",
       "Możliwość naprężania obu toków jednocześnie",
-    ],
-    terms: [
-      "Wynajem krótko- i długoterminowy",
-      "Kilka zestawów dostępnych",
-      "Cena ustalana indywidualnie w zależności od okresu najmu",
-      "Transport do ustalenia",
     ],
     photos: [
       { src: "/images/wynajem/geismar-th70-1.jpg", alt: "Zestaw naprężaczy GEISMAR TH70 z agregatem i przewodami hydraulicznymi" },

@@ -11,7 +11,7 @@ const offers = [
     href: "/oferta/wynajem-sprzetu",
     label: "01 · Wynajem sprzętu",
     title: "Wynajem sprzętu budowlanego i kolejowego",
-    text: "Własny sprzęt do prac torowych i ziemnych. Sprawdź, co możesz u nas wynająć.",
+    text: "Własny sprzęt do prac torowych. Sprawdź, co możesz u nas wynająć.",
     image: "/images/slide-1-web.jpg",
     dark: true,
   },
