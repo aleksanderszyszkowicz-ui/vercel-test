@@ -55,13 +55,6 @@ export function HeroPanel() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 left-6 hidden items-center gap-3 rounded-md bg-white px-5 py-4 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.25)] sm:flex">
-            <span className="h-10 w-1 bg-primary" />
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">Siedziba firmy</p>
-              <p className="font-display text-base font-bold text-ink">Wrocław</p>
-            </div>
-          </div>
         </div>
       </div>
 

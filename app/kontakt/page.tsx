@@ -34,6 +34,10 @@ export default function KontaktPage() {
                 <Phone className="h-4 w-4 text-primary" />
                 {company.phone}
               </a>
+              <a href={company.phone2Href} className="flex items-center gap-3 text-white/80 hover:text-white">
+                <Phone className="h-4 w-4 text-primary" />
+                {company.phone2}
+              </a>
               <a href={`mailto:${company.email}`} className="flex items-center gap-3 text-white/80 hover:text-white">
                 <Mail className="h-4 w-4 text-primary" />
                 {company.email}
