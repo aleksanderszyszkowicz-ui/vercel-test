@@ -50,4 +50,20 @@ export const worksPhotos = [
 /** Zdjęcie do bloku wynajmu na stronie głównej. */
 export const homeRentalPhotos = [
   { src: "/images/wynajem/geismar-th70-1.jpg", alt: "Naprężacze szyn GEISMAR TH70 z agregatami hydraulicznymi" },
+  { src: "/images/wynajem/wozek-kolejowy-pion.jpg", alt: "Koparka dwudrogowa ciągnąca wózek kolejowy po torze" },
+]
+
+/** Karuzela w zakładce Wykonawstwo: zdjęcia z prac + peron. */
+export const wykonawstwoPhotos = [
+  ...worksPhotos,
+  { src: "/images/realizacje/peron-gotowy.jpg", alt: "Nowy peron z nawierzchnią i ścieżką dotykową" },
+]
+
+/** Karuzela w zakładce Realizacje (najpierw perony). */
+export const realizacjePhotos = [
+  { src: "/images/realizacje/peron-gotowy.jpg", alt: "Nowy peron z nawierzchnią i ścieżką dotykową" },
+  { src: "/images/realizacje/perony-budowa.jpg", alt: "Budowa peronów pod nową siecią trakcyjną" },
+  { src: "/images/realizacje/peron-montaz-l.jpg", alt: "Montaż elementów peronowych L z koparką" },
+  { src: "/images/realizacje/tor-stacja.jpg", alt: "Nowy tor na podkładach betonowych na stacji" },
+  { src: "/images/realizacje/naprezanie-noc.jpg", alt: "Nocna regulacja naprężeń w torze naprężaczami hydraulicznymi" },
 ]

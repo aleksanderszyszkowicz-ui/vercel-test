@@ -15,7 +15,7 @@ const fleet = [
   {
     icon: Wrench,
     title: "Maszyny",
-    items: ["Koparki dwudrogowe", "Koparki kołowe", "Minikoparki"],
+    items: ["Koparki dwudrogowe", "Koparki kołowe", "Minikoparki", "Wozidła"],
   },
   {
     icon: Truck,
