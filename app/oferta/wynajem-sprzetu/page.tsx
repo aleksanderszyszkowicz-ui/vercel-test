@@ -3,7 +3,8 @@ import Link from "next/link"
 import { ArrowRight, Phone } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { PhotoCarousel } from "@/components/photo-carousel"
-import { EditableContent } from "@/components/editable-content"
+import { EquipmentCard } from "@/components/equipment-card"
+import { equipment } from "@/lib/equipment"
 import { company, rentalPhotos } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -64,8 +65,10 @@ export default function WynajemSprzetuPage() {
           <span className="accent-bar" />
           <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">Sprzęt do wynajęcia</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">Maszyny i sprzęt dostępne w naszej flocie.</p>
-          <div className="mt-10">
-            <EditableContent placeholder="Tu pojawi się lista sprzętu do wynajęcia — nazwa maszyny, krótki opis, zdjęcie." />
+          <div className="mt-10 flex flex-col gap-8">
+            {equipment.map((item) => (
+              <EquipmentCard key={item.id} item={item} />
+            ))}
           </div>
         </div>
       </section>
