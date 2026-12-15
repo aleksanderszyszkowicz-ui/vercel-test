@@ -12,7 +12,7 @@ const offers = [
     label: "01 · Wynajem sprzętu",
     title: "Wynajem sprzętu budowlanego i kolejowego",
     text: "Własny sprzęt do prac torowych. Sprawdź, co możesz u nas wynająć.",
-    image: "/images/slide-1-web.jpg",
+    image: "/images/wynajem/wozek-kolejowy-1.jpg",
     dark: true,
   },
   {
