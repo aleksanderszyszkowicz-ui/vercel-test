@@ -79,10 +79,10 @@ export default function WynajemSprzetuPage() {
           <span className="accent-bar" />
           <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">Jak wynająć sprzęt</h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {steps.map((s, i) => (
+            {steps.map((s) => (
               <li key={s.title} className="rounded-lg border border-border p-7">
-                <span className="font-display text-sm font-bold text-primary">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-xl font-bold text-ink">{s.title}</h3>
+                <span className="accent-bar" />
+                <h3 className="mt-4 font-display text-xl font-bold text-ink">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </li>
             ))}

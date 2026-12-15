@@ -7,12 +7,12 @@ import { rentalPhotos, worksPhotos } from "@/lib/site"
 export function ServiceBlocks() {
   return (
     <>
-      {/* 01 — Wynajem sprzętu: główny nacisk */}
+      {/* Wynajem sprzętu: główny nacisk */}
       <section id="wynajem" className="bg-ink py-16 text-white md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
           <PhotoCarousel photos={rentalPhotos} />
           <div>
-            <p className="eyebrow !text-white/45">01 · Wynajem sprzętu</p>
+            <p className="eyebrow !text-white/45">Wynajem sprzętu</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold md:text-5xl">
               Wynajem sprzętu budowlanego i kolejowego
             </h2>
@@ -38,11 +38,11 @@ export function ServiceBlocks() {
         </div>
       </section>
 
-      {/* 02 — Wykonawstwo */}
+      {/* Wykonawstwo */}
       <section id="wykonawstwo" className="bg-white py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
           <div className="order-2 lg:order-1">
-            <p className="eyebrow">02 · Wykonawstwo</p>
+            <p className="eyebrow">Wykonawstwo</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold text-ink md:text-5xl">
               Wykonawstwo infrastruktury kolejowej
             </h2>
