@@ -1,134 +1,87 @@
+import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
-import { Mail, Phone, MapPin, User, Calculator, Wrench } from "lucide-react"
+import { Mail, Phone, MapPin, User, Calculator, Wrench, Building2 } from "lucide-react"
+import { company } from "@/lib/site"
+
+export const metadata: Metadata = { title: "Kontakt" }
+
+const departments = [
+  { icon: Building2, title: "Prezes Zarządu", email: "mieszko.szyszkowicz@m-rail.pl", phone: "XXX XXX XXX" },
+  { icon: Wrench, title: "Dział Techniczny", email: "aleksander.szyszkowicz@m-rail.pl", phone: "XXX XXX XXX" },
+  { icon: User, title: "Dział Kadr", email: "kadry@m-rail.pl", phone: "XXX XXX XXX" },
+  { icon: Calculator, title: "Dział Księgowości", email: "biuro@m-rail.pl", phone: "XXX XXX XXX" },
+]
 
 export default function KontaktPage() {
   return (
     <div className="flex flex-col">
-      <PageHeader title="Kontakt" subtitle="Skontaktuj sie z nami" />
+      <PageHeader title="Kontakt" subtitle="Skontaktuj się z nami" />
 
-      <section className="px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-
-          {/* Company address */}
-          <div className="mb-16">
-            <div className="mb-4 flex items-center justify-center gap-3">
-              <MapPin className="h-6 w-6 text-primary" />
-              <h2 className="text-xl font-bold uppercase tracking-wider text-foreground">
-                Siedziba firmy
-              </h2>
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+          {/* Siedziba */}
+          <div className="rounded-lg bg-ink p-8 text-white md:p-10">
+            <MapPin className="h-6 w-6 text-primary" />
+            <p className="eyebrow mt-6 !text-white/50">Siedziba firmy</p>
+            <p className="mt-3 font-display text-2xl font-bold">{company.name}</p>
+            <p className="mt-3 text-white/70">
+              {company.street}
+              <br />
+              {company.city}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm">
+              <a href={company.phoneHref} className="flex items-center gap-3 text-white/80 hover:text-white">
+                <Phone className="h-4 w-4 text-primary" />
+                {company.phone}
+              </a>
+              <a href={`mailto:${company.email}`} className="flex items-center gap-3 text-white/80 hover:text-white">
+                <Mail className="h-4 w-4 text-primary" />
+                {company.email}
+              </a>
             </div>
-            <p className="text-lg font-semibold text-foreground">
-              M-Rail Infrastructure Sp. z o.o.
-            </p>
-            <p className="mt-1 text-base text-muted-foreground">
-              ul. Zakladowa 11M/2U
-            </p>
-            <p className="text-base text-muted-foreground">
-              50-231 Wroclaw
+            <p className="mt-6 text-xs leading-6 text-white/40">
+              NIP: {company.nip}
+              <br />
+              REGON: {company.regon}
             </p>
           </div>
 
-          {/* Departments */}
-          <div className="grid gap-10 md:grid-cols-2">
-
-            {/* Dzial Kadr */}
-            <div className="rounded-sm border border-border/50 bg-secondary/30 p-8">
-              <div className="mb-4 flex items-center justify-center gap-3">
-                <User className="h-5 w-5 text-primary" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-                  Dzial Kadr
-                </h3>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <a href="mailto:kadry@m-rail.pl" className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
-                  <Mail className="h-4 w-4" />
-                  kadry@m-rail.pl
+          {/* Działy */}
+          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+            {departments.map(({ icon: Icon, title, email, phone }) => (
+              <div key={title} className="flex flex-col bg-white p-7">
+                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-secondary text-primary">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 font-display text-lg font-bold text-ink">{title}</h3>
+                <a
+                  href={`mailto:${email}`}
+                  className="mt-3 flex items-center gap-2 break-all text-sm text-muted-foreground hover:text-primary"
+                >
+                  <Mail className="h-4 w-4 shrink-0" />
+                  {email}
                 </a>
-                <span className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="h-4 w-4" />
-                  XXX XXX XXX
+                <span className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                  <Phone className="h-4 w-4 shrink-0" />
+                  {phone}
                 </span>
               </div>
-            </div>
-
-            {/* Dzial Ksiegowosci */}
-            <div className="rounded-sm border border-border/50 bg-secondary/30 p-8">
-              <div className="mb-4 flex items-center justify-center gap-3">
-                <Calculator className="h-5 w-5 text-primary" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-                  Dzial Ksiegowosci
-                </h3>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <a href="mailto:biuro@m-rail.pl" className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
-                  <Mail className="h-4 w-4" />
-                  biuro@m-rail.pl
-                </a>
-                <span className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="h-4 w-4" />
-                  XXX XXX XXX
-                </span>
-              </div>
-            </div>
-
-            {/* Prezes Zarzadu */}
-            <div className="rounded-sm border border-border/50 bg-secondary/30 p-8">
-              <div className="mb-4 flex items-center justify-center gap-3">
-                <User className="h-5 w-5 text-primary" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-                  Prezes Zarzadu
-                </h3>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <a href="mailto:mieszko.szyszkowicz@m-rail.pl" className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
-                  <Mail className="h-4 w-4" />
-                  mieszko.szyszkowicz@m-rail.pl
-                </a>
-                <span className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="h-4 w-4" />
-                  XXX XXX XXX
-                </span>
-              </div>
-            </div>
-
-            {/* Dzial Techniczny */}
-            <div className="rounded-sm border border-border/50 bg-secondary/30 p-8">
-              <div className="mb-4 flex items-center justify-center gap-3">
-                <Wrench className="h-5 w-5 text-primary" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-                  Dzial Techniczny
-                </h3>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <a href="mailto:aleksander.szyszkowicz@m-rail.pl" className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
-                  <Mail className="h-4 w-4" />
-                  aleksander.szyszkowicz@m-rail.pl
-                </a>
-                <span className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="h-4 w-4" />
-                  XXX XXX XXX
-                </span>
-              </div>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Google Maps */}
-      <section className="px-6 pb-16">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-8 text-center">
-            <h2 className="text-lg font-bold uppercase tracking-wider text-foreground">
-              Nasza lokalizacja
-            </h2>
-          </div>
-          <div className="aspect-[16/9] w-full overflow-hidden rounded-sm border border-border/50">
+      {/* Mapa */}
+      <section className="border-t border-border bg-secondary py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <span className="accent-bar" />
+          <h2 className="mt-5 font-display text-3xl font-bold text-ink">Nasza lokalizacja</h2>
+          <div className="mt-8 aspect-[16/9] w-full overflow-hidden rounded-lg border border-border md:aspect-[21/9]">
             <iframe
               src="https://maps.google.com/maps?q=Zak%C5%82adowa+11M%2F2U%2C+50-231+Wroc%C5%82aw%2C+Poland&t=&z=16&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
-              style={{ border: 0 }}
+              style={{ border: 0, filter: "grayscale(1) contrast(1.05)" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

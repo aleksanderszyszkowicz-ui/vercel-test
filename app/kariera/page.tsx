@@ -1,103 +1,88 @@
+import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
-import { Briefcase, HardHat, Ruler, Truck } from "lucide-react"
+import { ArrowRight, Briefcase, HardHat, MapPin, Ruler, Truck } from "lucide-react"
+
+export const metadata: Metadata = { title: "Kariera" }
 
 const positions = [
   {
     icon: HardHat,
-    title: "Kierownik Budowy",
-    type: "Pelny etat",
+    title: "Kierownik budowy",
+    type: "Pełny etat",
     location: "Warszawa",
-    description:
-      "Poszukujemy doswiadczonego kierownika budowy do nadzoru nad realizacja inwestycji mieszkaniowych.",
+    description: "Poszukujemy doświadczonego kierownika budowy do nadzoru nad realizacją inwestycji mieszkaniowych.",
   },
   {
     icon: Ruler,
-    title: "Inzynier Budowy",
-    type: "Pelny etat",
+    title: "Inżynier budowy",
+    type: "Pełny etat",
     location: "Warszawa i okolice",
     description:
-      "Dolacz do naszego zespolu jako inzynier budowy. Wymagane wyksztalcenie techniczne i minimum 2 lata doswiadczenia.",
+      "Dołącz do naszego zespołu jako inżynier budowy. Wymagane wykształcenie techniczne i minimum 2 lata doświadczenia.",
   },
   {
     icon: Truck,
-    title: "Operator Maszyn Budowlanych",
-    type: "Pelny etat",
-    location: "Cala Polska",
-    description:
-      "Zatrudnimy operatora maszyn budowlanych z aktualnymi uprawnieniami.",
+    title: "Operator maszyn budowlanych",
+    type: "Pełny etat",
+    location: "Cała Polska",
+    description: "Zatrudnimy operatora maszyn budowlanych z aktualnymi uprawnieniami.",
   },
   {
     icon: Briefcase,
-    title: "Specjalista ds. Zamowien",
-    type: "Pelny etat",
+    title: "Specjalista ds. zamówień",
+    type: "Pełny etat",
     location: "Warszawa",
-    description:
-      "Poszukujemy osoby do dzialu zamowien i logistyki materialow budowlanych.",
+    description: "Poszukujemy osoby do działu zamówień i logistyki materiałów budowlanych.",
   },
 ]
+
+const careerEmail = "kariera@firma.pl"
 
 export default function KarieraPage() {
   return (
     <div className="flex flex-col">
-      <PageHeader title="Kariera" subtitle="Dolacz Do Nas" />
+      <PageHeader
+        title="Kariera"
+        subtitle="Dołącz do nas"
+        description="Szukamy ambitnych ludzi, którzy chcą budować z nami przyszłość. Oferujemy stabilne zatrudnienie, konkurencyjne wynagrodzenie i możliwość rozwoju zawodowego."
+      />
 
-      <section className="px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-4xl">
-          <p className="mb-10 text-center text-sm leading-relaxed text-muted-foreground">
-            Szukamy ambitnych ludzi, ktorzy chca budowac z nami przyszlosc.
-            Oferujemy stabilne zatrudnienie, konkurencyjne wynagrodzenie
-            i mozliwosc rozwoju zawodowego.
-          </p>
-
-          <div className="flex flex-col gap-4">
-            {positions.map((pos, i) => {
-              const Icon = pos.icon
-              return (
-                <div
-                  key={i}
-                  className="group flex items-start gap-5 rounded-sm border border-border/50 bg-card p-6 transition-colors hover:border-primary/30"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-primary/10">
-                    <Icon className="h-5 w-5 text-primary" />
-                  </div>
-
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-                        {pos.title}
-                      </h3>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                          {pos.type}
-                        </span>
-                        <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                          {pos.location}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                      {pos.description}
-                    </p>
-                  </div>
-
-                  <div className="hidden shrink-0 sm:block">
-                    <span className="inline-flex items-center rounded-sm border border-border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors group-hover:border-primary group-hover:text-primary">
-                      Aplikuj
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="flex flex-col border-t border-border">
+            {positions.map(({ icon: Icon, title, type, location, description }) => (
+              <a
+                key={title}
+                href={`mailto:${careerEmail}?subject=${encodeURIComponent(`Aplikacja: ${title}`)}`}
+                className="group flex flex-col gap-4 border-b border-border py-7 sm:flex-row sm:items-center sm:gap-6"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary text-ink transition-colors group-hover:bg-primary group-hover:text-white">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="flex-1">
+                  <h3 className="font-display text-xl font-bold text-ink">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                  <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                    <span className="rounded-full bg-secondary px-3 py-1">{type}</span>
+                    <span className="flex items-center gap-1 rounded-full bg-secondary px-3 py-1">
+                      <MapPin className="h-3 w-3" />
+                      {location}
                     </span>
                   </div>
                 </div>
-              )
-            })}
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors group-hover:text-primary">
+                  Aplikuj
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            ))}
           </div>
 
-          <div className="mt-10 rounded-sm border border-border/50 bg-secondary/30 p-8 text-center">
-            <p className="text-sm text-muted-foreground">
-              {'Nie znalazles odpowiedniej oferty? Wyslij swoje CV na adres '}
-              <a
-                href="mailto:kariera@firma.pl"
-                className="font-medium text-primary transition-colors hover:text-primary/80"
-              >
-                kariera@firma.pl
+          <div className="mt-12 rounded-lg bg-secondary p-8 text-center">
+            <p className="text-muted-foreground">
+              Nie znalazłeś odpowiedniej oferty? Wyślij swoje CV na adres{" "}
+              <a href={`mailto:${careerEmail}`} className="font-semibold text-primary hover:underline">
+                {careerEmail}
               </a>
             </p>
           </div>

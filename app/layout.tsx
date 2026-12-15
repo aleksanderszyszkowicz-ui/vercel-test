@@ -1,38 +1,37 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Geist_Mono } from 'next/font/google'
+import { Inter, Archivo, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 
-const _inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
-const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter' })
+const archivo = Archivo({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700', '800'],
+  variable: '--font-archivo',
+})
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'M-Rail Infrastructure',
-  description: 'M-Rail Infrastructure - profesjonalne uslugi budowlane i infrastrukturalne.',
-  generator: 'v0.app',
+  title: {
+    default: 'M-Rail Infrastructure — budowa infrastruktury kolejowej',
+    template: '%s | M-Rail Infrastructure',
+  },
+  description:
+    'M-Rail Infrastructure — kompleksowe wykonawstwo infrastruktury kolejowej i obiektów inżynierii lądowej. Budowa i renowacja linii kolejowych, wynajem sprzętu, projektowanie.',
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-icon.png',
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
@@ -42,18 +41,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pl">
-      <body className={`${_inter.variable} ${_geistMono.variable} font-sans antialiased bg-background`}>
+      <body
+        className={`${inter.variable} ${archivo.variable} ${geistMono.variable} bg-background font-sans antialiased`}
+      >
         <Navigation />
-        <div className="relative flex min-h-screen">
-          {/* Red left stripe - matches logo visual width */}
-          <div className="w-20 shrink-0 bg-primary sm:w-32 md:w-40 lg:w-44" />
-          {/* Main content */}
-          <main className="flex-1 min-w-0 carbon-bg">
-            {children}
-          </main>
-          {/* Red right stripe - matches logo visual width */}
-          <div className="w-20 shrink-0 bg-primary sm:w-32 md:w-40 lg:w-44" />
-        </div>
+        <main className="min-h-[60vh]">{children}</main>
         <Footer />
         <Analytics />
       </body>

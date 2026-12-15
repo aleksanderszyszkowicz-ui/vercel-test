@@ -1,62 +1,59 @@
-import { Building2, Shield, Users } from "lucide-react"
+import Image from "next/image"
+import { Building2, ShieldCheck, Users } from "lucide-react"
+
+const features = [
+  {
+    icon: Building2,
+    title: "Budownictwo",
+    text: "Kompleksowa realizacja inwestycji budowlanych od projektu do oddania.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Jakość",
+    text: "Gwarantujemy najwyższą jakość wykonania.",
+  },
+  {
+    icon: Users,
+    title: "Zespół",
+    text: "Wykwalifikowani specjaliści z wieloletnim doświadczeniem.",
+  },
+]
 
 export function AboutPanel() {
   return (
-    <section className="carbon-bg relative border-b border-border/30 px-6 py-16 md:py-20">
-
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Dlaczego My
-          </p>
-          <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-            Doswiadczenie i Profesjonalizm
-          </h2>
-          <div className="mx-auto mt-3 h-px w-12 bg-primary" />
+    <section className="bg-white py-20 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2 lg:gap-20">
+        <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-lg bg-secondary lg:order-1 lg:aspect-auto lg:min-h-[480px]">
+          <Image
+            src="/images/slide-2-web.jpg"
+            alt="Nocne prace torowe na stacji"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
         </div>
 
-        <p className="mx-auto mb-12 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-          {/* Placeholder - edytuj ten tekst */}
-          Z wieloletnim doswiadczeniem w branzy budowlanej,
-          oferujemy kompleksowe uslugi na najwyzszym poziomie.
-          Kazdy projekt realizujemy z dbalocia o detale i terminowosc.
-        </p>
+        <div className="order-1 flex flex-col justify-center lg:order-2">
+          <span className="accent-bar" />
+          <p className="eyebrow mt-5">Dlaczego my</p>
+          <h2 className="mt-3 font-display text-3xl font-bold text-ink md:text-4xl">Doświadczenie i profesjonalizm</h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Z wieloletnim doświadczeniem w branży budowlanej oferujemy kompleksowe usługi na najwyższym poziomie. Każdy
+            projekt realizujemy z dbałością o detale i terminowość.
+          </p>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="flex flex-col items-center gap-3 rounded-sm border border-border/50 bg-secondary/50 p-6 text-center transition-colors hover:border-primary/30">
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-primary/10">
-              <Building2 className="h-5 w-5 text-primary" />
-            </div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Budownictwo
-            </h3>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Kompleksowa realizacja inwestycji budowlanych od projektu do oddania.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-3 rounded-sm border border-border/50 bg-secondary/50 p-6 text-center transition-colors hover:border-primary/30">
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-primary/10">
-              <Shield className="h-5 w-5 text-primary" />
-            </div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Jakosc
-            </h3>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Gwrantujemy najwyższą jakośc wykonania.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-3 rounded-sm border border-border/50 bg-secondary/50 p-6 text-center transition-colors hover:border-primary/30">
-            <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-primary/10">
-              <Users className="h-5 w-5 text-primary" />
-            </div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Zespol
-            </h3>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Wykwalifikowani specjalisci z wieloletnim doswiadczeniem.
-            </p>
+          <div className="mt-10 flex flex-col divide-y divide-border border-y border-border">
+            {features.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex items-start gap-5 py-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-secondary text-primary">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-ink">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
