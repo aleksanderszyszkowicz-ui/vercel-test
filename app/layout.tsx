@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     'M-Rail Infrastructure — kompleksowe wykonawstwo infrastruktury kolejowej i obiektów inżynierii lądowej. Budowa i renowacja linii kolejowych, wynajem sprzętu, projektowanie.',
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: '/apple-icon.png',
   },
