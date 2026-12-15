@@ -17,7 +17,7 @@ export function HeroPanel() {
             <span className="h-[3px] w-8 bg-primary" />
             Kolej na nas!
           </p>
-          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[0.95] text-ink sm:text-6xl xl:text-7xl">
+          <h1 className="mt-6 font-display text-[2rem] font-extrabold uppercase leading-[0.95] tracking-tight text-ink min-[400px]:text-[2.25rem] sm:text-6xl lg:text-5xl xl:text-[4rem]">
             <span className="text-primary">M</span>-Rail
             <br />
             Infrastructure

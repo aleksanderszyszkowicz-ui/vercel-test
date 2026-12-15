@@ -13,10 +13,10 @@ export function Logo({
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <Image
-        src={isLight ? "/images/logo-light.png" : "/images/logo-symbol-dark.png"}
+        src={isLight ? "/images/logo-light.png" : "/images/logo-symbol-solid.png"}
         alt=""
-        width={isLight ? 596 : 596}
-        height={isLight ? 812 : 619}
+        width={isLight ? 596 : 396}
+        height={isLight ? 812 : 412}
         className={cn("w-auto", isLight ? "h-24" : "h-10")}
         priority
       />
