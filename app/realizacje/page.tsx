@@ -3,7 +3,8 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { PhotoCarousel } from "@/components/photo-carousel"
-import { worksPhotos } from "@/lib/site"
+import { realizacjePhotos } from "@/lib/site"
+import { EditableContent } from "@/components/editable-content"
 
 export const metadata: Metadata = {
   title: "Realizacje",
@@ -16,13 +17,13 @@ export default function RealizacjePage() {
       <PageHeader
         title="Realizacje"
         subtitle="Nasze projekty"
-        description="Zdjęcia z naszych budów — prace torowe przy infrastrukturze kolejowej."
+        description="Zrealizowane przez nas inwestycje kolejowe."
       />
 
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <PhotoCarousel photos={worksPhotos} className="mx-auto max-w-5xl aspect-[3/2]" />
-          <div className="mx-auto mt-10 flex max-w-5xl flex-col gap-3 sm:flex-row">
+          <PhotoCarousel photos={realizacjePhotos} className="mx-auto max-w-4xl aspect-[4/3]" />
+          <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-3 sm:flex-row">
             <Link
               href="/oferta/wykonawstwo"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
@@ -36,6 +37,17 @@ export default function RealizacjePage() {
               Porozmawiajmy o inwestycji
               <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Lista inwestycji */}
+      <section className="border-t border-border bg-secondary py-16 md:py-24">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Lista inwestycji</h2>
+          <p className="mt-3 text-muted-foreground">Wybrane inwestycje kolejowe, przy których pracowaliśmy.</p>
+          <div className="mt-10">
+            <EditableContent placeholder="Tu pojawi się lista zrealizowanych inwestycji — nazwa, miejsce, rok i zakres prac." />
           </div>
         </div>
       </section>
