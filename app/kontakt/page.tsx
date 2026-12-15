@@ -116,8 +116,7 @@ export default function KontaktPage() {
       {/* Mapa */}
       <section className="border-t border-border bg-secondary py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <span className="accent-bar" />
-          <h2 className="mt-5 font-display text-3xl font-bold text-ink">Nasza lokalizacja</h2>
+          <h2 className="font-display text-3xl font-bold text-ink">Nasza lokalizacja</h2>
           <div className="mt-8 aspect-[16/9] w-full overflow-hidden rounded-lg border border-border md:aspect-[21/9]">
             <iframe
               src="https://maps.google.com/maps?q=Zak%C5%82adowa+11M%2F2U%2C+50-231+Wroc%C5%82aw%2C+Poland&t=&z=16&ie=UTF8&iwloc=&output=embed"

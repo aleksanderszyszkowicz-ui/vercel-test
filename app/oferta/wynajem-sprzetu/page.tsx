@@ -62,8 +62,7 @@ export default function WynajemSprzetuPage() {
       {/* Sprzęt do wynajęcia */}
       <section id="sprzet" className="scroll-mt-24 border-y border-border bg-secondary py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <span className="accent-bar" />
-          <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">Sprzęt do wynajęcia</h2>
+          <h2 className="font-display text-3xl font-bold text-ink md:text-4xl">Sprzęt do wynajęcia</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">Maszyny i sprzęt dostępne w naszej flocie.</p>
           <div className="mt-10 flex flex-col gap-8">
             {equipment.map((item) => (
@@ -76,13 +75,11 @@ export default function WynajemSprzetuPage() {
       {/* Jak wynająć */}
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <span className="accent-bar" />
-          <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">Jak wynająć sprzęt</h2>
+          <h2 className="font-display text-3xl font-bold text-ink md:text-4xl">Jak wynająć sprzęt</h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {steps.map((s, i) => (
+            {steps.map((s) => (
               <li key={s.title} className="rounded-lg border border-border p-7">
-                <span className="font-display text-sm font-bold text-primary">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-xl font-bold text-ink">{s.title}</h3>
+                <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </li>
             ))}

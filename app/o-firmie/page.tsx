@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Gauge, HardHat, ImagePlus, MapPinned, Users } from "lucide-react"
+import Image from "next/image"
+import { ArrowRight, Gauge, HardHat, MapPinned, TrainTrack, Truck, Users, Wrench } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ const values = [
   {
     icon: HardHat,
     title: "Własny zespół",
-    text: "Wykwalifikowane brygady, operatorzy maszyn oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.",
+    text: "Wykwalifikowane brygady, operatorzy maszyn, sygnaliści oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.",
   },
   {
     icon: Gauge,
@@ -32,6 +33,24 @@ const values = [
   },
 ]
 
+const fleet = [
+  {
+    icon: Wrench,
+    title: "Maszyny",
+    items: ["Koparki dwudrogowe", "Koparki kołowe", "Minikoparki"],
+  },
+  {
+    icon: Truck,
+    title: "Transport",
+    items: ["Flota samochodów", "Ciągnik siodłowy z naczepą niskopodwoziową"],
+  },
+  {
+    icon: TrainTrack,
+    title: "Sprzęt kolejowy",
+    items: ["Wózki kolejowe", "Zakrętarki kolejowe", "Piły do szyn", "Naprężacze szyn"],
+  },
+]
+
 export default function OFirmiePage() {
   return (
     <div className="flex flex-col">
@@ -40,8 +59,7 @@ export default function OFirmiePage() {
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="accent-bar" />
-            <h2 className="mt-5 font-display text-3xl font-extrabold text-ink md:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">
               Rodzinna firma z kolejowym doświadczeniem
             </h2>
             <div className="mt-6 flex flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
@@ -51,8 +69,14 @@ export default function OFirmiePage() {
                 i wiemy, że na budowie liczy się każdy dzień.
               </p>
               <p>
-                Nasz zespół tworzą wykwalifikowane brygady, doświadczeni operatorzy maszyn oraz inżynierowie
-                z uprawnieniami wykonawczymi i projektowymi.
+                Nasz zespół tworzą wykwalifikowane brygady, doświadczeni operatorzy maszyn, przeszkolony personel
+                z uprawnieniami m.in. sygnalistów oraz inżynierowie z uprawnieniami wykonawczymi i projektowymi.
+              </p>
+              <p>
+                Dysponujemy <strong className="font-semibold text-ink">rozbudowanym, własnym parkiem maszynowym</strong>:
+                koparkami dwudrogowymi, kołowymi i minikoparkami, flotą samochodów z ciągnikiem siodłowym
+                i naczepą niskopodwoziową, wózkami kolejowymi oraz specjalistycznym sprzętem kolejowym. Dzięki temu roboty w każdym
+                zakresie możemy wykonać samodzielnie.
               </p>
               <p>
                 W branży cenią nas przede wszystkim za <strong className="font-semibold text-ink">szybkość
@@ -62,10 +86,42 @@ export default function OFirmiePage() {
             </div>
           </div>
 
-          {/* Miejsce na zdjęcie */}
-          <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink/15 bg-secondary">
-            <ImagePlus className="h-9 w-9 text-rail/60" />
-            <p className="text-sm font-medium text-muted-foreground">Miejsce na zdjęcie</p>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-secondary">
+            <Image
+              src="/images/o-firmie-zespol.jpg"
+              alt="Zespół M-Rail Infrastructure podczas prac na budowie"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Własny park maszynowy</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
+            Sprzęt mamy na własność, dzięki czemu roboty w każdym zakresie możemy wykonać samodzielnie.
+          </p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {fleet.map(({ icon: Icon, title, items }) => (
+              <div key={title} className="rounded-lg border border-border p-7">
+                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-primary text-white">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold text-ink">{title}</h3>
+                <ul className="mt-3 flex flex-col gap-1.5 text-sm text-muted-foreground">
+                  {items.map((it) => (
+                    <li key={it} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rail" />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

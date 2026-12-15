@@ -9,15 +9,15 @@ export const metadata: Metadata = { title: "Oferta" }
 const offers = [
   {
     href: "/oferta/wynajem-sprzetu",
-    label: "01 · Wynajem sprzętu",
+    label: "Wynajem sprzętu",
     title: "Wynajem sprzętu budowlanego i kolejowego",
     text: "Własny sprzęt do prac torowych. Sprawdź, co możesz u nas wynająć.",
-    image: "/images/slide-1-web.jpg",
+    image: "/images/wynajem/wozek-kolejowy-1.jpg",
     dark: true,
   },
   {
     href: "/oferta/wykonawstwo",
-    label: "02 · Wykonawstwo",
+    label: "Wykonawstwo",
     title: "Wykonawstwo infrastruktury kolejowej",
     text: "Budowa i renowacja linii kolejowych, infrastruktury stacyjnej oraz obiektów inżynierii lądowej.",
     image: "/images/slide-2-web.jpg",
