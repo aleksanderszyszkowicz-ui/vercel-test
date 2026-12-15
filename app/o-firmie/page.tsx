@@ -4,7 +4,7 @@ import Image from "next/image"
 import { ArrowRight, HardHat, TrainTrack, Truck, Wrench } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/o-firmie" },
   title: "O firmie",
   description:
     "M-Rail Infrastructure — rodzinna firma z wieloletnim doświadczeniem w branży kolejowej. Wykonawstwo i wynajem sprzętu budowlanego.",

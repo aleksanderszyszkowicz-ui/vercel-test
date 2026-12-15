@@ -6,7 +6,7 @@ import { PhotoCarousel } from "@/components/photo-carousel"
 import { realizacjePhotos } from "@/lib/site"
 import { EditableContent } from "@/components/editable-content"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/realizacje" },
   title: "Realizacje",
   description: "Realizacje M-Rail Infrastructure — prace przy infrastrukturze kolejowej.",
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
 
-export const metadata: Metadata = { title: "Projektowanie", robots: { index: false } }
+export const metadata: Metadata = { alternates: { canonical: "/oferta/projektowanie" }, title: "Projektowanie", robots: { index: false } }
 
 export default function ProjektowaniePage() {
   return (

@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/page-header"
 import { Mail, Phone, MapPin, User, Wrench, Building2, Truck } from "lucide-react"
 import { company } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Kontakt" }
+export const metadata: Metadata = { alternates: { canonical: "/kontakt" }, title: "Kontakt" }
 
 const departments = [
   {

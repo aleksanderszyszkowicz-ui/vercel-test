@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Mail } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 
-export const metadata: Metadata = { title: "Kariera" }
+export const metadata: Metadata = { alternates: { canonical: "/kariera" }, title: "Kariera" }
 
 const careerEmail = "kadry@m-rail.pl"
 
