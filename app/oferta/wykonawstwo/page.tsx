@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Hammer, Layers, Shovel, TrainTrack } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
+import { PhotoCarousel } from "@/components/photo-carousel"
+import { worksPhotos } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Wykonawstwo infrastruktury kolejowej",
@@ -53,8 +55,13 @@ export default function WykonawstwoPage() {
       {/* Zakres prac */}
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Zakres prac</h2>
-          <p className="mt-3 text-lg text-muted-foreground">Kompleksowa realizacja inwestycji kolejowych</p>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="font-display text-3xl font-extrabold text-ink md:text-4xl">Zakres prac</h2>
+              <p className="mt-3 text-lg text-muted-foreground">Kompleksowa realizacja inwestycji kolejowych</p>
+            </div>
+            <PhotoCarousel photos={worksPhotos} />
+          </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {scope.map(({ icon: Icon, title, lead, items }) => (

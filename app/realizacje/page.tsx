@@ -21,8 +21,8 @@ export default function RealizacjePage() {
 
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <PhotoCarousel photos={worksPhotos} className="aspect-[16/9]" />
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <PhotoCarousel photos={worksPhotos} className="mx-auto max-w-5xl aspect-[3/2]" />
+          <div className="mx-auto mt-10 flex max-w-5xl flex-col gap-3 sm:flex-row">
             <Link
               href="/oferta/wykonawstwo"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"

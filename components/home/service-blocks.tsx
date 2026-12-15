@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { PhotoCarousel } from "@/components/photo-carousel"
-import { rentalPhotos, worksPhotos } from "@/lib/site"
+import { homeRentalPhotos, worksPhotos } from "@/lib/site"
 
 /** Dwa główne bloki strony głównej: wynajem sprzętu (wyróżniony) i wykonawstwo. */
 export function ServiceBlocks() {
@@ -10,7 +10,7 @@ export function ServiceBlocks() {
       {/* Wynajem sprzętu: główny nacisk */}
       <section id="wynajem" className="bg-ink py-16 text-white md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
-          <PhotoCarousel photos={rentalPhotos} />
+          <PhotoCarousel photos={homeRentalPhotos} className="aspect-[4/5] lg:aspect-[5/6]" />
           <div>
             <p className="eyebrow !text-white/45">Wynajem sprzętu</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold md:text-5xl">
