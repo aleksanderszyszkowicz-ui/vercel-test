@@ -1,34 +1,27 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import Image from "next/image"
+import { ArrowRight } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
-import { EditableContent } from "@/components/editable-content"
-import { Truck, Train, Compass } from "lucide-react"
 
 export const metadata: Metadata = { title: "Oferta" }
 
-const sections = [
+const offers = [
   {
-    id: "wynajem-sprzetu",
-    icon: Truck,
-    title: "Wynajem sprzętu",
-    lead: "Profesjonalny sprzęt do prac torowych",
-    placeholder:
-      "Wklej tutaj opis oferty wynajmu sprzętu — maszyny torowe, koparki dwudrogowe, pojazdy szynowe, narzędzia specjalistyczne...",
+    href: "/oferta/wynajem-sprzetu",
+    label: "01 · Wynajem sprzętu",
+    title: "Wynajem sprzętu budowlanego i kolejowego",
+    text: "Własny sprzęt do prac torowych i ziemnych. Sprawdź, co możesz u nas wynająć.",
+    image: "/images/slide-1-web.jpg",
+    dark: true,
   },
   {
-    id: "budowa-infrastruktury",
-    icon: Train,
-    title: "Budowa infrastruktury kolejowej",
-    lead: "Kompleksowe usługi budowy i modernizacji",
-    placeholder:
-      "Wklej tutaj opis oferty budowy infrastruktury kolejowej — budowa torów, modernizacja linii, przebudowa rozjazdów, naprawa nawierzchni...",
-  },
-  {
-    id: "projektowanie",
-    icon: Compass,
-    title: "Projektowanie",
-    lead: "Dokumentacja techniczna i projekty wykonawcze",
-    placeholder:
-      "Wklej tutaj opis oferty projektowania — projekty torów, dokumentacja techniczna, kosztorysy, nadzór inwestorski...",
+    href: "/oferta/wykonawstwo",
+    label: "02 · Wykonawstwo",
+    title: "Wykonawstwo infrastruktury kolejowej",
+    text: "Budowa i renowacja linii kolejowych, infrastruktury stacyjnej oraz obiektów inżynierii lądowej.",
+    image: "/images/slide-2-web.jpg",
+    dark: false,
   },
 ]
 
@@ -37,25 +30,38 @@ export default function OfertaPage() {
     <div className="flex flex-col">
       <PageHeader title="Oferta" subtitle="Nasze usługi" />
 
-      {sections.map(({ id, icon: Icon, title, lead, placeholder }, i) => (
-        <section
-          key={id}
-          id={id}
-          className={`scroll-mt-24 py-16 md:py-24 ${i % 2 === 1 ? "border-y border-border bg-secondary" : "bg-white"}`}
-        >
-          <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-            <div>
-              <span className="font-display text-sm font-bold text-rail">0{i + 1}</span>
-              <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-md bg-ink text-white">
-                <Icon className="h-6 w-6" />
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2">
+          {offers.map((o) => (
+            <Link
+              key={o.href}
+              href={o.href}
+              className={`group overflow-hidden rounded-lg border ${
+                o.dark ? "border-ink bg-ink text-white" : "border-border bg-white text-ink"
+              }`}
+            >
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image
+                  src={o.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
-              <h2 className="mt-6 font-display text-3xl font-bold text-ink">{title}</h2>
-              <p className="mt-3 text-muted-foreground">{lead}</p>
-            </div>
-            <EditableContent placeholder={placeholder} />
-          </div>
-        </section>
-      ))}
+              <div className="p-8">
+                <p className={`eyebrow ${o.dark ? "!text-white/45" : ""}`}>{o.label}</p>
+                <h2 className="mt-3 font-display text-2xl font-extrabold md:text-3xl">{o.title}</h2>
+                <p className={`mt-3 ${o.dark ? "text-white/70" : "text-muted-foreground"}`}>{o.text}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  Szczegóły
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

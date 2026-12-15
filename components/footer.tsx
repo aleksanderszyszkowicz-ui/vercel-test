@@ -11,14 +11,14 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-14 md:flex-row md:items-center">
           <div>
             <span className="accent-bar mb-4" />
-            <h2 className="font-display text-2xl font-bold md:text-3xl">Masz inwestycję kolejową?</h2>
-            <p className="mt-2 text-white/60">Porozmawiajmy o zakresie, terminach i sprzęcie.</p>
+            <h2 className="font-display text-2xl font-bold md:text-3xl">Potrzebujesz sprzętu na budowę?</h2>
+            <p className="mt-2 text-white/60">Wynajem sprzętu budowlanego i kolejowego oraz wykonawstwo infrastruktury kolejowej.</p>
           </div>
           <Link
             href="/kontakt"
             className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#b81116]"
           >
-            Zapytaj o wycenę
+            Zapytaj o wynajem
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

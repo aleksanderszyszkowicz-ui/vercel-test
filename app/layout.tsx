@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 
 export const metadata: Metadata = {
   title: {
-    default: 'M-Rail Infrastructure — budowa infrastruktury kolejowej',
+    default: 'M-Rail Infrastructure — wynajem sprzętu i wykonawstwo kolejowe',
     template: '%s | M-Rail Infrastructure',
   },
   description:
-    'M-Rail Infrastructure — kompleksowe wykonawstwo infrastruktury kolejowej i obiektów inżynierii lądowej. Budowa i renowacja linii kolejowych, wynajem sprzętu, projektowanie.',
+    'M-Rail Infrastructure — wynajem sprzętu budowlanego i kolejowego oraz wykonawstwo infrastruktury kolejowej. Wrocław.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

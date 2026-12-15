@@ -1,0 +1,98 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowRight, Phone } from "lucide-react"
+import { PageHeader } from "@/components/page-header"
+import { PhotoCarousel } from "@/components/photo-carousel"
+import { EditableContent } from "@/components/editable-content"
+import { company, rentalPhotos } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "Wynajem sprzętu budowlanego i kolejowego",
+  description: "Wynajem sprzętu do prac torowych i ziemnych — M-Rail Infrastructure, Wrocław.",
+}
+
+const steps = [
+  { title: "Zadzwoń lub napisz", text: "Powiedz, jakiego sprzętu potrzebujesz, gdzie i na jak długo." },
+  { title: "Sprawdzamy dostępność", text: "Potwierdzamy, które maszyny są wolne w Twoim terminie." },
+  { title: "Ustalamy warunki", text: "Uzgadniamy termin, okres wynajmu i warunki współpracy." },
+]
+
+export default function WynajemSprzetuPage() {
+  return (
+    <div className="flex flex-col">
+      <PageHeader
+        title="Wynajem sprzętu"
+        subtitle="Oferta"
+        description="Wynajmujemy własny sprzęt budowlany i kolejowy do prac torowych i ziemnych."
+      />
+
+      {/* Zdjęcia + szybki kontakt */}
+      <section className="bg-white py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <PhotoCarousel photos={rentalPhotos} />
+          <div className="rounded-lg bg-ink p-8 text-white md:p-10">
+            <p className="eyebrow !text-primary">Zapytaj o dostępność</p>
+            <p className="mt-3 font-display text-2xl font-bold">Potrzebujesz sprzętu w konkretnym terminie?</p>
+            <div className="mt-6 flex flex-col gap-3">
+              {[
+                { label: company.phone, href: company.phoneHref },
+                { label: company.phone2, href: company.phone2Href },
+              ].map((p) => (
+                <a
+                  key={p.href}
+                  href={p.href}
+                  className="group flex items-center gap-3 rounded-md border border-white/15 px-4 py-3 font-display text-lg font-bold transition-colors hover:border-primary hover:bg-primary"
+                >
+                  <Phone className="h-5 w-5 text-primary transition-colors group-hover:text-white" />
+                  {p.label}
+                </a>
+              ))}
+              <a
+                href={`mailto:${company.email}?subject=${encodeURIComponent("Wynajem sprzętu")}`}
+                className="mt-1 text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
+              >
+                lub napisz: {company.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sprzęt do wynajęcia */}
+      <section id="sprzet" className="scroll-mt-24 border-y border-border bg-secondary py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <span className="accent-bar" />
+          <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">Sprzęt do wynajęcia</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">Maszyny i sprzęt dostępne w naszej flocie.</p>
+          <div className="mt-10">
+            <EditableContent placeholder="Tu pojawi się lista sprzętu do wynajęcia — nazwa maszyny, krótki opis, zdjęcie." />
+          </div>
+        </div>
+      </section>
+
+      {/* Jak wynająć */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <span className="accent-bar" />
+          <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-4xl">Jak wynająć sprzęt</h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="rounded-lg border border-border p-7">
+                <span className="font-display text-sm font-bold text-primary">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-xl font-bold text-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link
+            href="/kontakt"
+            className="mt-10 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#b81116]"
+          >
+            Zapytaj o wynajem
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  )
+}

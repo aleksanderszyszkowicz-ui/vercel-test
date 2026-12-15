@@ -1,16 +1,39 @@
 import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
-import { Mail, Phone, MapPin, User, Calculator, Wrench, Building2 } from "lucide-react"
+import { Mail, Phone, MapPin, User, Wrench, Building2, Truck } from "lucide-react"
 import { company } from "@/lib/site"
 
 export const metadata: Metadata = { title: "Kontakt" }
 
 const departments = [
-  { icon: Building2, title: "Prezes Zarządu", email: "mieszko.szyszkowicz@m-rail.pl", phone: "XXX XXX XXX" },
-  { icon: Wrench, title: "Dział Techniczny", email: "aleksander.szyszkowicz@m-rail.pl", phone: "XXX XXX XXX" },
-  { icon: User, title: "Dział Kadr", email: "kadry@m-rail.pl", phone: "XXX XXX XXX" },
-  { icon: Calculator, title: "Dział Księgowości", email: "biuro@m-rail.pl", phone: "XXX XXX XXX" },
+  {
+    icon: Truck,
+    title: "Dział Wynajmu",
+    emails: ["wynajem@m-rail.pl", "biuro@m-rail.pl"],
+    phones: [company.phone, company.phone2],
+    highlight: true,
+  },
+  {
+    icon: Building2,
+    title: "Biuro",
+    emails: ["biuro@m-rail.pl"],
+    phones: [company.phone, company.phone2],
+  },
+  {
+    icon: Wrench,
+    title: "Dział Techniczny",
+    emails: ["aleksander.szyszkowicz@m-rail.pl"],
+    phones: [company.phone2],
+  },
+  {
+    icon: User,
+    title: "Dział Kadr",
+    emails: ["kadry@m-rail.pl"],
+    phones: [] as string[],
+  },
 ]
+
+const tel = (p: string) => `tel:${p.replace(/\s/g, "")}`
 
 export default function KontaktPage() {
   return (
@@ -52,23 +75,38 @@ export default function KontaktPage() {
 
           {/* Działy */}
           <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-            {departments.map(({ icon: Icon, title, email, phone }) => (
+            {departments.map(({ icon: Icon, title, emails, phones, highlight }) => (
               <div key={title} className="flex flex-col bg-white p-7">
-                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-secondary text-primary">
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-md ${
+                    highlight ? "bg-primary text-white" : "bg-secondary text-primary"
+                  }`}
+                >
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">{title}</h3>
-                <a
-                  href={`mailto:${email}`}
-                  className="mt-3 flex items-center gap-2 break-all text-sm text-muted-foreground hover:text-primary"
-                >
-                  <Mail className="h-4 w-4 shrink-0" />
-                  {email}
-                </a>
-                <span className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="h-4 w-4 shrink-0" />
-                  {phone}
-                </span>
+                <div className="mt-3 flex flex-col gap-2">
+                  {emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="flex items-center gap-2 break-all text-sm text-muted-foreground hover:text-primary"
+                    >
+                      <Mail className="h-4 w-4 shrink-0" />
+                      {email}
+                    </a>
+                  ))}
+                  {phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={tel(phone)}
+                      className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+                    >
+                      <Phone className="h-4 w-4 shrink-0" />
+                      {phone}
+                    </a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
