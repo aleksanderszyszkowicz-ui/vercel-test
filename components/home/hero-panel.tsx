@@ -1,4 +1,4 @@
-import { ArrowRight, Phone } from "lucide-react"
+import { ArrowRight, Mail, Phone } from "lucide-react"
 import Link from "next/link"
 import { company } from "@/lib/site"
 
@@ -16,9 +16,8 @@ export function HeroPanel() {
             <br />
             Infrastructure
           </h1>
-          <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            <strong className="font-semibold text-ink">Wynajem sprzętu budowlanego i kolejowego</strong> oraz
-            wykonawstwo infrastruktury kolejowej.
+          <p className="mt-7 max-w-xl text-pretty text-lg font-semibold leading-relaxed text-ink">
+            Wynajem sprzętu budowlanego i kolejowego oraz wykonawstwo infrastruktury kolejowej.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -43,7 +42,7 @@ export function HeroPanel() {
           <p className="mt-3 font-display text-2xl font-bold leading-tight md:text-3xl">
             Potrzebujesz maszyny na budowę?
           </p>
-          <p className="mt-3 text-white/65">Zadzwoń i zapytaj o dostępność sprzętu w Twoim terminie.</p>
+          <p className="mt-3 text-white/65">Zadzwoń lub napisz i zapytaj o dostępność sprzętu w Twoim terminie.</p>
           <div className="mt-7 flex flex-col gap-3">
             {[
               { label: company.phone, href: company.phoneHref },
@@ -58,6 +57,13 @@ export function HeroPanel() {
                 {p.label}
               </a>
             ))}
+            <a
+              href={`mailto:${company.email}?subject=${encodeURIComponent("Wynajem sprzętu")}`}
+              className="group flex items-center gap-3 rounded-md border border-white/15 px-4 py-3 font-display text-lg font-bold transition-colors hover:border-primary hover:bg-primary"
+            >
+              <Mail className="h-5 w-5 text-primary transition-colors group-hover:text-white" />
+              {company.email}
+            </a>
           </div>
         </div>
       </div>
