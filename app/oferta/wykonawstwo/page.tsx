@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Hammer, Layers, Shovel, TrainTrack } from "lucide-react"
+import { ArrowRight, Hammer, Layers, TrainTrack } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { PhotoCarousel } from "@/components/photo-carousel"
 import { wykonawstwoPhotos } from "@/lib/site"
@@ -8,7 +8,7 @@ import { wykonawstwoPhotos } from "@/lib/site"
 export const metadata: Metadata = { alternates: { canonical: "/oferta/wykonawstwo" },
   title: "Wykonawstwo infrastruktury kolejowej",
   description:
-    "Kompleksowa realizacja inwestycji kolejowych: branża torowa, peronowa, prace rozbiórkowe i ziemne.",
+    "Kompleksowa realizacja inwestycji kolejowych: branża torowa, peronowa oraz prace rozbiórkowe.",
 }
 
 const scope = [
@@ -36,11 +36,6 @@ const scope = [
     title: "Prace rozbiórkowe",
     items: ["Rozbiórki peronów", "Rozbiórki torów", "Rozbiórki przejazdów", "Inne prace rozbiórkowe"],
   },
-  {
-    icon: Shovel,
-    title: "Prace ziemne",
-    items: ["Korytowanie", "Wymiana gruntu", "Nasypy", "Wykopy"],
-  },
 ]
 
 export default function WykonawstwoPage() {
@@ -63,7 +58,7 @@ export default function WykonawstwoPage() {
             <PhotoCarousel photos={wykonawstwoPhotos} />
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {scope.map(({ icon: Icon, title, lead, items }) => (
               <div key={title} className="rounded-lg border border-border p-7">
                 <div className="flex items-center gap-4">
