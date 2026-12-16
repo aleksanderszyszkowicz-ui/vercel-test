@@ -20,7 +20,7 @@ const fleet = [
   {
     icon: Truck,
     title: "Transport",
-    items: ["Flota samochodów", "Ciągnik siodłowy z naczepą"],
+    items: ["Flota samochodów"],
   },
   {
     icon: TrainTrack,
@@ -62,8 +62,7 @@ export default function OFirmiePage() {
               </p>
               <p>
                 Dysponujemy <strong className="font-semibold text-ink">rozbudowanym, własnym parkiem maszynowym</strong>:
-                koparkami dwudrogowymi, kołowymi i minikoparkami, flotą samochodów z ciągnikiem siodłowym
-                i naczepą, wózkami kolejowymi oraz specjalistycznym sprzętem kolejowym. Dzięki temu roboty w każdym
+                koparkami dwudrogowymi, kołowymi i minikoparkami, flotą samochodów, wózkami kolejowymi oraz specjalistycznym sprzętem kolejowym. Dzięki temu roboty w każdym
                 zakresie możemy wykonać samodzielnie.
               </p>
               <p>
