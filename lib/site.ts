@@ -43,7 +43,7 @@ export const worksPhotos = [
   { src: "/images/realizacje/montaz-toru.jpg", alt: "Montaż nawierzchni torowej na szlaku" },
   { src: "/images/realizacje/ciecie-szyn-noc.jpg", alt: "Nocne cięcie szyn na stacji" },
   { src: "/images/realizacje/tor-nowa-nawierzchnia.jpg", alt: "Nowa nawierzchnia torowa na podkładach betonowych" },
-  { src: "/images/realizacje/prace-ziemne-koparka.jpg", alt: "Prace ziemne przy budowie torowiska" },
+  { src: "/images/realizacje/budowa-torowiska-koparka.jpg", alt: "Koparka przy budowie torowiska" },
   { src: "/images/realizacje/geodezja-budowa.jpg", alt: "Obsługa geodezyjna na budowie M-Rail" },
 ]
 
