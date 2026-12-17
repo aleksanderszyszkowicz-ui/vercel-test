@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
 import { Mail, Phone, MapPin, User, Wrench, Building2, Truck } from "lucide-react"
 import { company } from "@/lib/site"
+import { ConsentMap } from "@/components/consent-map"
 
 export const metadata: Metadata = { alternates: { canonical: "/kontakt" }, title: "Kontakt" }
 
@@ -122,16 +123,7 @@ export default function KontaktPage() {
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="font-display text-3xl font-bold text-ink">Nasza lokalizacja</h2>
           <div className="mt-8 aspect-[16/9] w-full overflow-hidden rounded-lg border border-border md:aspect-[21/9]">
-            <iframe
-              src="https://maps.google.com/maps?q=Zak%C5%82adowa+11M%2F2U%2C+50-231+Wroc%C5%82aw%2C+Poland&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: "grayscale(1) contrast(1.05)" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Lokalizacja M-Rail Infrastructure"
-            />
+            <ConsentMap />
           </div>
         </div>
       </section>

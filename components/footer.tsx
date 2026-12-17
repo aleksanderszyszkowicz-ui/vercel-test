@@ -100,7 +100,12 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-6 text-xs text-white/40">
-          © {new Date().getFullYear()} {company.legalName} Wszelkie prawa zastrzeżone.
+          <div className="flex flex-col justify-between gap-2 sm:flex-row">
+            <span>© {new Date().getFullYear()} {company.legalName} Wszelkie prawa zastrzeżone.</span>
+            <Link href="/polityka-cookies" className="text-white/60 hover:text-white">
+              Polityka cookies
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
